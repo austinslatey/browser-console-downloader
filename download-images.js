@@ -1,5 +1,5 @@
 // download-images.js
-// Reads output.html → prompts once → downloads all images with perfect names
+// Reads output.html → prompts once → creates folder → downloads all images inside
 
 const fs = require('fs');
 const path = require('path');
@@ -30,18 +30,28 @@ const rl = readline.createInterface({
     output: process.stdout
 });
 
-rl.question(`Enter base part number/name (e.g. 51751): `, (input) => {
+rl.question(`Enter base part number/name: `, (input) => {
     rl.close();
 
-    const baseInput = input.trim() || "part";
-    const baseName = baseInput + "_Rough-Country_Waldoch";
+    const folderName = input.trim() || "part";
+    const folderPath = path.join(__dirname, folderName);
 
-    console.log(`\nStarting download of ${urls.length} images:\n`);
+    // Create the folder (if it doesn't exist)
+    if (!fs.existsSync(folderPath)) {
+        fs.mkdirSync(folderPath);
+        console.log(`Created folder: ${folderName}\n`);
+    } else {
+        console.log(`Using existing folder: ${folderName}\n`);
+    }
+
+    const baseName = folderName + "_Rough-Country_Waldoch";
+
+    console.log(`Starting download of ${urls.length} images into:\n${folderPath}\n`);
 
     urls.forEach((url, i) => {
         const suffix = i === 0 ? "" : `_${i}`;
         const filename = `${baseName}${suffix}.jpg`;
-        const filePath = path.join(__dirname, filename);
+        const filePath = path.join(folderPath, filename);
 
         https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
             if (res.statusCode !== 200) {
@@ -59,5 +69,5 @@ rl.question(`Enter base part number/name (e.g. 51751): `, (input) => {
         });
     });
 
-    console.log(`\nDownload in progress... All files will appear in this folder.`);
+    console.log(`\nDownload in progress... All files will be saved in:\n→ ${folderPath}`);
 });

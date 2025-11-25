@@ -17,5 +17,11 @@
   "bugs": {
     "url": "https://github.com/austinslatey/browser-console-downloader/issues"
   },
-  "homepage": "https://github.com/austinslatey/browser-console-downloader#readme"
+  "homepage": "https://github.com/austinslatey/browser-console-downloader#readme",
+  "dependencies": {
+    "fs": "^0.0.1-security",
+    "https": "^1.0.0",
+    "path": "^0.12.7",
+    "readline-sync": "^1.4.10"
+  }
 }
